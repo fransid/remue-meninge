@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Remue-Méninges – Français 5ème</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0f0e17;
+    --paper: #fffbf0;
+    --accent: #e84855;
+    --gold: #f5a623;
+    --teal: #1a8c7a;
+    --muted: #6b6b7b;
+    --card-bg: #ffffff;
+    --border: #e0ddd4;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    min-height: 100vh;
+    padding: 0 0 60px;
+  }
+
+  /* ── HERO HEADER ── */
+  header {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 48px 40px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  header::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 280px; height: 280px;
+    border-radius: 50%;
+    background: var(--accent);
+    opacity: .15;
+  }
+  header::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: 20%;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: var(--gold);
+    opacity: .12;
+  }
+
+  .badge {
+    display: inline-block;
+    background: var(--accent);
+    color: #fff;
+    font-family: 'Syne', sans-serif;
+    font-size: .75rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 20px;
+    margin-bottom: 18px;
+  }
+
+  header h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2rem, 5vw, 3.4rem);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -.02em;
+    margin-bottom: 10px;
+  }
+
+  header h1 span { color: var(--gold); }
+
+  .meta {
+    font-size: .9rem;
+    color: #aaa8c0;
+    margin-top: 14px;
+  }
+  .meta strong { color: var(--gold); }
+
+  /* ── FILTERS ── */
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 28px 40px 0;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .filter-btn {
+    font-family: 'Syne', sans-serif;
+    font-size: .8rem;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    padding: 8px 20px;
+    border-radius: 30px;
+    border: 2px solid var(--border);
+    background: #fff;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all .2s;
+  }
+  .filter-btn:hover, .filter-btn.active {
+    border-color: var(--ink);
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .filter-btn[data-cat="grammaire"].active { background: var(--teal); border-color: var(--teal); }
+  .filter-btn[data-cat="orthographe"].active { background: var(--accent); border-color: var(--accent); }
+  .filter-btn[data-cat="conjugaison"].active { background: #7c5cbf; border-color: #7c5cbf; }
+
+  /* ── GRID ── */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+    gap: 22px;
+    padding: 32px 40px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  /* ── CARD ── */
+  .card {
+    background: var(--card-bg);
+    border: 2px solid var(--border);
+    border-radius: 16px;
+    padding: 24px 26px;
+    position: relative;
+    cursor: pointer;
+    transition: transform .22s ease, box-shadow .22s ease, border-color .22s;
+    animation: fadeUp .4s ease both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(0,0,0,.10);
+    border-color: var(--ink);
+  }
+
+  .card.revealed { border-color: var(--teal); }
+  .card.revealed.orthographe { border-color: var(--accent); }
+  .card.revealed.conjugaison { border-color: #7c5cbf; }
+
+  .card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+  }
+
+  .num {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: var(--border);
+    line-height: 1;
+  }
+
+  .tag {
+    font-family: 'Syne', sans-serif;
+    font-size: .65rem;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    padding: 4px 11px;
+    border-radius: 20px;
+    border: 1.5px solid currentColor;
+  }
+  .tag.grammaire   { color: var(--teal); }
+  .tag.orthographe { color: var(--accent); }
+  .tag.conjugaison { color: #7c5cbf; }
+
+  .question {
+    font-size: 1rem;
+    line-height: 1.55;
+    color: var(--ink);
+    font-weight: 500;
+    margin-bottom: 18px;
+  }
+
+  .question em {
+    font-style: italic;
+    color: var(--muted);
+  }
+
+  .reveal-btn {
+    font-family: 'Syne', sans-serif;
+    font-size: .75rem;
+    font-weight: 700;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    background: none;
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    padding: 7px 16px;
+    cursor: pointer;
+    color: var(--muted);
+    transition: all .2s;
+    width: 100%;
+  }
+  .reveal-btn:hover { border-color: var(--ink); color: var(--ink); }
+
+  .answer {
+    display: none;
+    margin-top: 14px;
+    padding: 12px 14px;
+    background: #f5f3ed;
+    border-radius: 8px;
+    font-size: .9rem;
+    color: var(--teal);
+    font-weight: 500;
+    line-height: 1.5;
+    animation: slideIn .25s ease;
+  }
+
+  .answer.orthographe { color: var(--accent); }
+  .answer.conjugaison { color: #7c5cbf; }
+
+  @keyframes slideIn {
+    from { opacity: 0; transform: scaleY(.85); transform-origin: top; }
+    to   { opacity: 1; transform: scaleY(1); }
+  }
+
+  .answer.visible { display: block; }
+
+  .answer-label {
+    font-family: 'Syne', sans-serif;
+    font-size: .65rem;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    opacity: .6;
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    padding: 20px;
+    font-size: .8rem;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+    max-width: 1100px;
+    margin: 20px auto 0;
+  }
+
+  /* ── HIDDEN CARDS (filter) ── */
+  .card.hidden {
+    display: none;
+  }
+
+  /* ── PRINT OVERRIDE ── */
+  @media print {
+    .filter-btn, .reveal-btn { display: none; }
+    .answer { display: block !important; }
+    .card { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="badge">Classe de Cinquième (5ème)</div>
+  <h1>Remue-<span>Méninges</span><br>Français</h1>
+  <p class="meta">25 questions · Grammaire · Orthographe · Conjugaison<br>
+    Exercice préparé par <strong>Sid KHALIFA</strong></p>
+</header>
+
+<div class="filters">
+  <button class="filter-btn active" data-cat="all">Toutes (25)</button>
+  <button class="filter-btn" data-cat="grammaire">🟢 Grammaire</button>
+  <button class="filter-btn" data-cat="orthographe">🔴 Orthographe</button>
+  <button class="filter-btn" data-cat="conjugaison">🟣 Conjugaison</button>
+</div>
+
+<div class="grid" id="grid"></div>
+
+<footer>© Exercice de Sid KHALIFA — Classe de 5ème — Tous droits réservés</footer>
+
+<script>
+const questions = [
+  // GRAMMAIRE
+  {
+    cat: "grammaire",
+    q: "Quelle est la fonction du groupe nominal souligné dans la phrase : <em>« Le chat de ma voisine dort sur le canapé. »</em> — « de ma voisine »",
+    a: "Complément du nom (CDN) du GN « Le chat »."
+  },
+  {
+    cat: "grammaire",
+    q: "Identifiez la nature et la fonction du mot <em>« rapidement »</em> dans : <em>« Elle court rapidement. »</em>",
+    a: "Adverbe de manière — Complément circonstanciel de manière (CCM)."
+  },
+  {
+    cat: "grammaire",
+    q: "Quel est le sujet du verbe dans : <em>« Sous la pluie marchaient des enfants trempés. »</em> ?",
+    a: "« des enfants trempés » — sujet inversé."
+  },
+  {
+    cat: "grammaire",
+    q: "Transformez la phrase active en phrase passive : <em>« Le jardinier taille les rosiers. »</em>",
+    a: "Les rosiers sont taillés par le jardinier."
+  },
+  {
+    cat: "grammaire",
+    q: "Quelle est la nature de la proposition soulignée : <em>« Je sais <u>que tu mens</u>. »</em> ?",
+    a: "Proposition subordonnée complétive (COD du verbe « sais »)."
+  },
+  {
+    cat: "grammaire",
+    q: "Distinguez le COD et le COI dans : <em>« Marie offre des fleurs à sa mère. »</em>",
+    a: "COD : « des fleurs » — COI : « à sa mère »."
+  },
+  {
+    cat: "grammaire",
+    q: "Quelle est la classe grammaticale du mot <em>« leur »</em> dans : <em>« Je leur ai parlé. »</em> ?",
+    a: "Pronom personnel (complément d'objet indirect, invariable ici)."
+  },
+  {
+    cat: "grammaire",
+    q: "Donnez la nature de la proposition : <em>« Bien qu'il soit fatigué, il continue de travailler. »</em>",
+    a: "Proposition subordonnée circonstancielle de concession."
+  },
+  {
+    cat: "grammaire",
+    q: "Que remplace le pronom <em>« y »</em> dans : <em>« Tu penses à ce problème ? — Oui, j'y pense. »</em> ?",
+    a: "Le GN « à ce problème » (complément introduit par « à »)."
+  },
+
+  // ORTHOGRAPHE
+  {
+    cat: "orthographe",
+    q: "Complétez avec le bon homonyme (a / à) : <em>« Il __ les yeux bleus et il pense __ voyager. »</em>",
+    a: "Il <strong>a</strong> les yeux bleus (verbe avoir) et il pense <strong>à</strong> voyager (préposition)."
+  },
+  {
+    cat: "orthographe",
+    q: "Accordez le participe passé : <em>« Les lettres qu'il __ (écrire) sont magnifiques. »</em>",
+    a: "Les lettres qu'il a <strong>écrites</strong> — accord avec le COD « lettres » placé avant."
+  },
+  {
+    cat: "orthographe",
+    q: "Choisissez entre <em>quand / quant / qu'en</em> : <em>« __ à moi, je viendrai __ il fera beau. »</em>",
+    a: "<strong>Quant</strong> à moi, je viendrai <strong>quand</strong> il fera beau."
+  },
+  {
+    cat: "orthographe",
+    q: "Accordez l'adjectif : <em>« Elle porte des robes __ (bleu clair). »</em>",
+    a: "Des robes <strong>bleu clair</strong> — adjectif de couleur composé → invariable."
+  },
+  {
+    cat: "orthographe",
+    q: "Est-ce qu'on écrit <em>« tout à coup »</em> ou <em>« tout d'un coup »</em> ? Les deux sont-ils corrects ?",
+    a: "Les deux sont corrects et courants, mais <strong>« tout à coup »</strong> signifie « soudainement » et <strong>« tout d'un coup »</strong> insiste sur l'unité de l'action."
+  },
+  {
+    cat: "orthographe",
+    q: "Mettez au pluriel : <em>« un bal »</em>, <em>« un festival »</em>, <em>« un vitrail »</em>.",
+    a: "des <strong>bals</strong> — des <strong>festivals</strong> — des <strong>vitraux</strong>."
+  },
+  {
+    cat: "orthographe",
+    q: "Complétez : <em>« Les enfants se sont __ (laver) les mains. »</em> Accordez correctement.",
+    a: "Les enfants se sont <strong>lavé</strong> les mains — pas d'accord car « les mains » est le COD placé après."
+  },
+  {
+    cat: "orthographe",
+    q: "Distinguez <em>« davantage »</em> et <em>« d'avantage »</em>. Laquelle est toujours un adverbe ?",
+    a: "<strong>Davantage</strong> (en un mot) est toujours adverbe (= plus). <em>« D'avantage »</em> n'existe pas en français standard."
+  },
+  {
+    cat: "orthographe",
+    q: "Complétez avec <em>« sans »</em> ou <em>« s'en »</em> : <em>« Il part __ dire au revoir et __ va à toute vitesse. »</em>",
+    a: "Il part <strong>sans</strong> dire au revoir et <strong>s'en</strong> va à toute vitesse."
+  },
+  {
+    cat: "orthographe",
+    q: "Accordez l'adjectif <em>« demi »</em> : <em>« une __ heure »</em> et <em>« deux heures et __ »</em>.",
+    a: "une <strong>demi-heure</strong> (invariable, placé avant) — deux heures et <strong>demie</strong> (accord, placé après)."
+  },
+
+  // CONJUGAISON
+  {
+    cat: "conjugaison",
+    q: "Conjuguez <em>« finir »</em> à l'imparfait de l'indicatif, à la 1re personne du pluriel.",
+    a: "Nous <strong>finissions</strong>."
+  },
+  {
+    cat: "conjugaison",
+    q: "Quelle est la différence d'emploi entre le passé composé et l'imparfait ? Donnez un exemple.",
+    a: "Le <strong>passé composé</strong> exprime une action accomplie et délimitée. L'<strong>imparfait</strong> exprime une action en cours ou habituelle dans le passé. Ex. : <em>Il lisait (imparfait) quand le téléphone a sonné (PC).</em>"
+  },
+  {
+    cat: "conjugaison",
+    q: "Conjuguez <em>« venir »</em> au subjonctif présent, 3e personne du singulier.",
+    a: "… qu'il/elle <strong>vienne</strong>."
+  },
+  {
+    cat: "conjugaison",
+    q: "Mettez la phrase au futur simple : <em>« Nous mangeons des pâtes et nous regardons un film. »</em>",
+    a: "Nous <strong>mangerons</strong> des pâtes et nous <strong>regarderons</strong> un film."
+  },
+  {
+    cat: "conjugaison",
+    q: "Quel mode et quel temps emploie-t-on dans : <em>« Si tu travaillais, tu réussirais. »</em> ?",
+    a: "Subordonnée : <strong>imparfait de l'indicatif</strong> — Principale : <strong>conditionnel présent</strong> (hypothèse peu réalisable)."
+  },
+  {
+    cat: "conjugaison",
+    q: "Conjuguez <em>« être »</em> et <em>« avoir »</em> au passé simple, 3e personne du pluriel.",
+    a: "Ils/elles <strong>furent</strong> — Ils/elles <strong>eurent</strong>."
+  }
+];
+
+function buildCards(filter) {
+  const grid = document.getElementById('grid');
+  grid.innerHTML = '';
+  questions.forEach((item, i) => {
+    const card = document.createElement('div');
+    card.className = `card ${item.cat}${filter !== 'all' && item.cat !== filter ? ' hidden' : ''}`;
+    card.style.animationDelay = `${(i % 15) * 40}ms`;
+
+    card.innerHTML = `
+      <div class="card-top">
+        <span class="num">${String(i+1).padStart(2,'0')}</span>
+        <span class="tag ${item.cat}">${item.cat}</span>
+      </div>
+      <p class="question">${item.q}</p>
+      <button class="reveal-btn" onclick="toggleAnswer(this, '${item.cat}')">▶ Voir la réponse</button>
+      <div class="answer ${item.cat}">
+        <span class="answer-label">Réponse</span>
+        ${item.a}
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+function toggleAnswer(btn, cat) {
+  const ans = btn.nextElementSibling;
+  const card = btn.closest('.card');
+  if (ans.classList.contains('visible')) {
+    ans.classList.remove('visible');
+    card.classList.remove('revealed');
+    btn.textContent = '▶ Voir la réponse';
+  } else {
+    ans.classList.add('visible');
+    card.classList.add('revealed');
+    btn.textContent = '▲ Masquer la réponse';
+  }
+}
+
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    buildCards(btn.dataset.cat);
+  });
+});
+
+buildCards('all');
+</script>
+</body>
+</html>
